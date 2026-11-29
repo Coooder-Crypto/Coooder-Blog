@@ -7,7 +7,7 @@ import 'react-medium-image-zoom/dist/styles.css';
 import 'remark-github-blockquote-alert/alert.css';
 
 import { Metadata } from 'next';
-import { Analytics } from '@vercel/analytics/next';
+import AnalyticsProvider from '@/components/providers/AnalyticsProvider';
 
 import { sortPosts } from 'pliny/utils/contentlayer';
 import Header from '@/components/header';
@@ -106,7 +106,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Footer />
             </SectionContainer>
           </div>
-          <Analytics />
+          <AnalyticsProvider />
         </LanguageProvider>
       </body>
     </html>
