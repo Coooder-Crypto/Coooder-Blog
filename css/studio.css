@@ -325,6 +325,11 @@ html.dark .pixel-divider {
   border-color: var(--edge);
   background: var(--surface-hover);
 }
+@media (min-width: 640px) {
+  .mobile-menu-trigger {
+    display: none;
+  }
+}
 
 .eyebrow,
 .case-index,

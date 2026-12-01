@@ -4,19 +4,22 @@ import { coreContent } from 'pliny/utils/contentlayer';
 import { MDXLayoutRenderer } from 'pliny/mdx-components';
 
 import AuthorLayout from '@/components/layouts/AuthorLayout';
+import { buildAboutJsonLd } from '@/lib/structuredData';
 
 export const metadata = genPageMetadata({
   title: '关于我',
   description:
-    '认识 Coooder：探索 AI Agent、开发者工具与全栈工程的开发者，也是一名游戏爱好者。这里记录我的经历与关注方向。',
+    '认识 Coooder：专注于 Agent Harness、AI-Native Engineering 与本地优先个人系统（Jarvis、MemTable、Vital Agent Sync）的全栈工程师。',
 });
 
 export default function Page() {
   const author = allAuthors.find((p) => p.slug === 'default') as Authors;
   const mainContent = coreContent(author);
+  const jsonLd = buildAboutJsonLd();
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <AuthorLayout content={mainContent}>
         <MDXLayoutRenderer code={author.body.code} />
       </AuthorLayout>

@@ -82,18 +82,53 @@ for (const post of posts.filter((item) => !item.draft)) {
     nodes.some((node) => node.tagName === 'div' && node.properties.lang === language),
     `${post.slug}: article body language`
   );
-  const structured = nodes.find((node) => node.tagName === 'script' && node.properties.type === 'application/ld+json');
-  assert.ok(structured, `${post.slug}: structured data`);
-  assert.equal(JSON.parse(structured.children.map((child) => child.value || '').join('')).inLanguage, language);
+  const structuredBlocks = nodes
+    .filter((node) => node.tagName === 'script' && node.properties.type === 'application/ld+json')
+    .map((node) => JSON.parse(node.children.map((child) => child.value || '').join('')));
+  const blogPosting = structuredBlocks.find((item) => item['@type'] === 'BlogPosting');
+  assert.ok(blogPosting, `${post.slug}: BlogPosting structured data`);
+  assert.equal(blogPosting.inLanguage, language);
+  assert.ok(blogPosting.author?.name, `${post.slug}: BlogPosting author`);
+  assert.ok(
+    structuredBlocks.some((item) => item['@type'] === 'BreadcrumbList'),
+    `${post.slug}: BreadcrumbList structured data`
+  );
   const ogImage = meta('og:image');
   assert.ok(ogImage, `${post.slug}: og:image present`);
   const ogPathname = new URL(ogImage).pathname;
   assert.ok(existsSync(`public${ogPathname}`), `${post.slug}: og:image asset exists (${ogPathname})`);
 }
 
+function readJsonLdTypes(route) {
+  const { nodes } = readPage(route);
+  const types = new Set();
+  for (const node of nodes) {
+    if (node.tagName === 'script' && node.properties.type === 'application/ld+json') {
+      const parsed = JSON.parse(node.children.map((child) => child.value || '').join(''));
+      if (parsed['@type']) types.add(parsed['@type']);
+      if (Array.isArray(parsed['@graph'])) {
+        for (const item of parsed['@graph']) {
+          if (item['@type']) types.add(item['@type']);
+        }
+      }
+    }
+  }
+  return types;
+}
+
+const homeTypes = readJsonLdTypes('');
+assert.ok(homeTypes.has('WebSite') && homeTypes.has('Person'), 'Home must include WebSite and Person JSON-LD');
+const aboutTypes = readJsonLdTypes('about');
+assert.ok(aboutTypes.has('ProfilePage') && aboutTypes.has('FAQPage'), 'About must include ProfilePage and FAQPage JSON-LD');
+const projectTypes = readJsonLdTypes('projects');
+assert.ok(projectTypes.has('SoftwareSourceCode'), 'Projects must include SoftwareSourceCode JSON-LD');
+
 assert.ok(existsSync('out/feed.xml'), 'RSS feed must be exported');
 assert.ok(readFileSync('out/feed.xml', 'utf8').includes('<rss version="2.0"'), 'RSS feed must be valid RSS 2.0');
 assert.ok(existsSync('out/llms.txt'), 'llms.txt must be exported');
+assert.ok(existsSync('out/llms-full.txt'), 'llms-full.txt must be exported');
+assert.ok(readFileSync('out/llms-full.txt', 'utf8').includes('MemTable'), 'llms-full.txt must include MemTable');
+assert.ok(readFileSync('out/robots.txt', 'utf8').includes('OAI-SearchBot'), 'robots.txt must allow OAI-SearchBot');
 assert.ok(readFileSync('out/sitemap.xml', 'utf8').includes('/library'), 'sitemap.xml must include /library');
 assert.ok(readFileSync('out/sitemap.xml', 'utf8').includes('/now'), 'sitemap.xml must include /now');
 assert.ok(!existsSync('out/search.json'), 'Stale template search.json must remain removed');

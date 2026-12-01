@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
 import { clsx } from 'clsx';
 import NextImage from 'next/image';
 
@@ -14,6 +15,13 @@ export interface ImageProps extends Omit<NextImageProps, 'src' | 'priority'> {
 const Image = (props: ImageProps) => {
   const { alt, src, loading = 'lazy', style, className, ...rest } = props;
   const [loaded, onLoad] = useImageLoadedState(src);
+  const imgRef = useRef<HTMLImageElement | null>(null);
+
+  useEffect(() => {
+    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
+      onLoad();
+    }
+  }, [src, onLoad]);
 
   return (
     <div
@@ -24,6 +32,7 @@ const Image = (props: ImageProps) => {
       )}
     >
       <NextImage
+        ref={imgRef}
         className={clsx(
           'transition-all duration-500 [transition-timing-function:cubic-bezier(.4,0,.2,1)]',
           'object-center',

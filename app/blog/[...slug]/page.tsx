@@ -82,6 +82,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string[]
 }
 
 import { clawCodeSeries } from '@/data/readingPaths';
+import { buildArticleBreadcrumbJsonLd } from '@/lib/structuredData';
 
 export default async function Page({ params }: { params: Promise<{ slug: string[] }> }) {
   const resolvedParams = await params;
@@ -123,10 +124,12 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
     }));
 
   const Layout = layouts[post.layout || defaultLayout];
+  const breadcrumbJsonLd = buildArticleBreadcrumbJsonLd({ slug: post.slug, title: post.title });
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <Layout content={mainContent} prev={prev} next={next} related={related}>
         <MDXLayoutRenderer code={post.body.code} components={components} toc={post.toc} />
       </Layout>
