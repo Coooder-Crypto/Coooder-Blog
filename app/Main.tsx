@@ -52,6 +52,13 @@ function projectEmblem(name: string): ReactNode {
   }
 }
 
+const projectArtwork: Record<string, string> = {
+  'Vital Agent Sync': '/static/images/projects/art-vital-sync.jpg',
+  MemTable: '/static/images/projects/art-memtable.jpg',
+  'AI Capital Map': '/static/images/projects/art-ai-capital.jpg',
+  Jarvis: '/static/images/projects/art-jarvis.jpg',
+};
+
 const companyCodes: Record<string, string> = {
   'ant-group': 'ANT',
   bytedance: 'BD',
@@ -284,6 +291,19 @@ export default function Home({ posts }: { posts: CoreContent<Blog>[] }) {
                 </button>
                 {isOpen && (
                   <div className="accordion-body">
+                    {projectArtwork[key] && (
+                      <Link
+                        href="/projects"
+                        className="home-project-plate"
+                        aria-label={`${project.title[language]} — ${zh ? '查看项目画廊' : 'View project plate'}`}
+                      >
+                        <img
+                          src={projectArtwork[key]}
+                          alt={`${project.title[language]} Swiss editorial illustration`}
+                          loading="lazy"
+                        />
+                      </Link>
+                    )}
                     {project.outcome && <p className="accordion-desc">{project.outcome[language]}</p>}
                     <div className="pixel-tag-row">
                       {project.builtWith.slice(0, 4).map((tech) => (
@@ -346,6 +366,17 @@ export default function Home({ posts }: { posts: CoreContent<Blog>[] }) {
             </button>
             {openProject === 'Jarvis' && (
               <div className="accordion-body">
+                <Link
+                  href="/projects#jarvis-system"
+                  className="home-project-plate"
+                  aria-label={zh ? 'Jarvis — 查看项目画廊' : 'Jarvis — View project plate'}
+                >
+                  <img
+                    src={projectArtwork.Jarvis}
+                    alt="Jarvis Swiss editorial illustration"
+                    loading="lazy"
+                  />
+                </Link>
                 <p className="accordion-desc">
                   {zh
                     ? '将上游 Hermes 运行时与配置、数据管道及 Obsidian 第二大脑完全解耦；敏感数据硬隔离，仅通过受控 CLI 与只读双模型研究管道交互。'

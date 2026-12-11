@@ -342,11 +342,12 @@
   display: block;
   aspect-ratio: 16 / 10;
   border-bottom: 1px solid var(--edge);
-  background: #ffffff;
+  background: #f5f3ee;
   overflow: hidden;
 }
 html.dark .art-gallery-stage {
-  background: #09090b;
+  background: #141518;
+  padding: 10px;
 }
 
 .art-tile-idx {
@@ -357,8 +358,12 @@ html.dark .art-gallery-stage {
   font-family: var(--font-editorial-mono);
   font-size: 10px;
   letter-spacing: 0.06em;
-  color: var(--muted);
+  color: #6b6a65;
   pointer-events: none;
+}
+html.dark .art-tile-idx {
+  top: 18px;
+  left: 20px;
 }
 
 .art-gallery-img {
@@ -369,11 +374,40 @@ html.dark .art-gallery-stage {
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 html.dark .art-gallery-img {
-  filter: invert(1) contrast(1.06);
-  mix-blend-mode: lighten;
+  border-radius: 2px;
+  filter: brightness(0.92) contrast(1.03);
 }
 .art-gallery-stage:hover .art-gallery-img {
   transform: scale(1.035);
+}
+
+/* Homepage project accordion Swiss editorial plate preview */
+.home-project-plate {
+  display: block;
+  max-width: 440px;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 14px;
+  border: 1px solid var(--edge);
+  background: #f5f3ee;
+  overflow: hidden;
+}
+html.dark .home-project-plate {
+  background: #141518;
+  padding: 8px;
+}
+.home-project-plate img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+html.dark .home-project-plate img {
+  border-radius: 2px;
+  filter: brightness(0.92) contrast(1.03);
+}
+.home-project-plate:hover img {
+  transform: scale(1.03);
 }
 
 .art-tile-body {
