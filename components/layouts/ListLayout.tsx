@@ -9,6 +9,7 @@ import { Link, Tag } from '@/components/ui';
 import { useLanguage } from '@/lib/i18n';
 import { getLocalizedBlogContent } from '@/lib/blogUtils';
 import ReadingPaths from '@/components/blog/ReadingPaths';
+import { blogCovers } from '@/data/blogCovers';
 
 const queryEvent = 'blog-query-change';
 const subscribeToQuery = (notify: () => void) => {
@@ -248,17 +249,30 @@ export default function ListLayout({
           {!filteredBlogPosts.length && <li role="status">{t('blog.noPostsFound')}</li>}
           {displayPosts.map((post) => {
             const localizedPost = getLocalizedBlogContent(post, language);
-            const { path, date, tags } = post;
+            const { path, date, tags, slug } = post;
             const { title, summary } = localizedPost;
+            const cover = blogCovers[slug];
             return (
               <li key={path} className="py-4">
-                <article className="space-y-2 xl:grid xl:grid-cols-4 xl:items-baseline xl:space-y-0">
-                  <dl>
-                    <dt className="sr-only">{t('common.publishedOn')}</dt>
-                    <dd className="text-base font-medium leading-6 text-gray-500 dark:text-gray-400">
-                      <time dateTime={date}>{formatDate(date, language === 'zh' ? 'zh-CN' : 'en-US')}</time>
-                    </dd>
-                  </dl>
+                <article className="space-y-2 xl:grid xl:grid-cols-4 xl:items-start xl:gap-6 xl:space-y-0">
+                  <div className="space-y-3">
+                    <dl>
+                      <dt className="sr-only">{t('common.publishedOn')}</dt>
+                      <dd className="text-base font-medium leading-6 text-gray-500 dark:text-gray-400">
+                        <time dateTime={date}>{formatDate(date, language === 'zh' ? 'zh-CN' : 'en-US')}</time>
+                      </dd>
+                    </dl>
+                    {cover && (
+                      <Link href={`/${path}`} className="blog-list-plate" aria-label={title}>
+                        <img
+                          src={cover.src}
+                          alt={cover.alt[language]}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </Link>
+                    )}
+                  </div>
                   <div className="space-y-3 xl:col-span-3">
                     <div>
                       <h3 className="text-2xl font-bold leading-8 tracking-tight">

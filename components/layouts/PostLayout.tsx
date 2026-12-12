@@ -4,9 +4,11 @@ import type { Blog, Authors } from 'contentlayer/generated';
 
 import { BlogTags, BlogMeta, BlogNav, TableOfContents, XDiscussion } from '@/components/blog';
 import { SectionContainer, ScrollTopAndComment } from '@/components/ui';
+import EditorialPlate from '@/components/ui/EditorialPlate';
 import PostHeading from '@/components/blog/PostHeading';
 import SeriesNav from '@/components/blog/SeriesNav';
 import RelatedPosts, { type RelatedPostSummary } from '@/components/blog/RelatedPosts';
+import { blogCovers } from '@/data/blogCovers';
 
 interface LayoutProps {
   content: CoreContent<Blog>;
@@ -20,6 +22,7 @@ interface LayoutProps {
 export default function PostLayout(props: LayoutProps) {
   const { content, next, prev, related, children } = props;
   const { toc, date, title, titleEn, bodyLanguage, tags, readingTime, xPostUrl, socialSummary } = content;
+  const cover = blogCovers[content.slug];
 
   return (
     <SectionContainer>
@@ -38,6 +41,15 @@ export default function PostLayout(props: LayoutProps) {
             <BlogTags tags={tags} />
           </div>
         </header>
+        {cover && (
+          <EditorialPlate
+            src={cover.src}
+            alt={bodyLanguage === 'en' ? cover.alt.en : cover.alt.zh}
+            indexTag={cover.plateCode}
+            caption={cover.caption}
+            priority
+          />
+        )}
         <SeriesNav slug={content.slug} />
 
         {!!toc?.length && <TableOfContents toc={toc} />}

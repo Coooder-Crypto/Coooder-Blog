@@ -473,6 +473,34 @@ html.dark .editorial-plate-img {
   background: var(--paper);
 }
 
+/* Compact blog index Swiss plate thumbnail (/blog) */
+.blog-list-plate {
+  display: block;
+  max-width: 240px;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--edge);
+  background: #f5f3ee;
+  overflow: hidden;
+}
+html.dark .blog-list-plate {
+  background: #141518;
+  padding: 5px;
+}
+.blog-list-plate img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+html.dark .blog-list-plate img {
+  border-radius: 1px;
+  filter: brightness(0.92) contrast(1.03);
+}
+.blog-list-plate:hover img {
+  transform: scale(1.04);
+}
+
 .art-tile-body {
   display: flex;
   flex-direction: column;
