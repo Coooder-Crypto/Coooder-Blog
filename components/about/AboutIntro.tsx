@@ -1,6 +1,7 @@
 'use client';
 
 import Link from '@/components/ui/Link';
+import EditorialPlate from '@/components/ui/EditorialPlate';
 import { useLanguage } from '@/lib/i18n';
 
 const introduction = {
@@ -23,6 +24,21 @@ export default function AboutIntro() {
 
   return (
     <div className="not-prose space-y-5 text-base leading-8 text-[var(--ink-secondary)] md:text-[17px]">
+      <EditorialPlate
+        src="/static/images/editorial/about-atelier.jpg"
+        alt={
+          language === 'zh'
+            ? 'Coooder 个人工程工作台版画：复古终端、方格笔记本、制图圆规与二十面体骰子'
+            : 'Coooder personal engineering atelier print: monochrome terminal, grid notebook, dividers, and icosahedron die'
+        }
+        indexTag="PLATE 01"
+        caption={
+          language === 'zh'
+            ? 'PLATE 01 // PERSONAL ATELIER · AGENT HARNESS & SECOND BRAIN'
+            : 'PLATE 01 // PERSONAL ATELIER · AGENT HARNESS & SECOND BRAIN'
+        }
+        priority
+      />
       {introduction[language].map((paragraph) => (
         <p key={paragraph}>{paragraph}</p>
       ))}

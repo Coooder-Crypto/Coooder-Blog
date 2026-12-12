@@ -4,6 +4,7 @@ import { useState, type ReactNode } from 'react';
 import type { Blog } from 'contentlayer/generated';
 import type { CoreContent } from 'pliny/utils/contentlayer';
 import Link from '@/components/ui/Link';
+import EditorialPlate from '@/components/ui/EditorialPlate';
 import PixelCoverMark from '@/components/ui/PixelCoverMark';
 import {
   PixelArrowRight,
@@ -67,13 +68,6 @@ const companyCodes: Record<string, string> = {
   thunderbit: 'TB',
   'semiconductor-company': 'IC',
 };
-
-const HARNESS_ASCII = [
-  '┌───────────┐     ┌───────────┐     ┌──────────────┐',
-  '│  CONTEXT  │ ──▶ │ EXECUTION │ ──▶ │ VERIFICATION │',
-  '└─────▲─────┘     └───────────┘     └──────┬───────┘',
-  '      └──────────  jarvis-brain  ◀─────────┘',
-].join('\n');
 
 export default function Home({ posts }: { posts: CoreContent<Blog>[] }) {
   const { language } = useLanguage();
@@ -239,10 +233,18 @@ export default function Home({ posts }: { posts: CoreContent<Blog>[] }) {
             )}
           </p>
 
-          <figure className="ascii-blueprint" aria-label={zh ? 'Agent Harness 闭环示意' : 'Agent Harness loop diagram'}>
-            <pre>{HARNESS_ASCII}</pre>
-            <figcaption>FIG.01 // VERIFIABLE AGENT LOOP</figcaption>
-          </figure>
+          <EditorialPlate
+            src="/static/images/editorial/home-harness-loop.jpg"
+            alt={
+              zh
+                ? 'Agent Harness 闭环版画：Context 棱镜 → Execution 机械齿轮 → Verification 卡尺天平 → jarvis-brain 反馈回路'
+                : 'Agent Harness closed loop print: Context prism -> Execution escapement -> Verification caliper -> jarvis-brain feedback loop'
+            }
+            indexTag="FIG.01"
+            caption="FIG.01 // CONTEXT → EXECUTION → VERIFICATION · JARVIS-BRAIN"
+            priority
+            compact
+          />
         </div>
       </section>
 

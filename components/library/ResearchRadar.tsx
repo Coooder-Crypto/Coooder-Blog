@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { ArrowUpRight, Search } from 'lucide-react';
+import EditorialPlate from '@/components/ui/EditorialPlate';
 import Link from '@/components/ui/Link';
 import {
   researchRadarItems,
@@ -46,6 +47,18 @@ export default function ResearchRadar() {
             : 'Tracking the key papers and engineering manuals taking agents from single LLM calls to controlled runtime systems—organized by system layer rather than hype.'}
         </p>
       </header>
+
+      <EditorialPlate
+        src="/static/images/editorial/library-archive.jpg"
+        alt={
+          zh
+            ? '研究文献档案馆版画：论文卷宗、分类索引卡、放大镜与架构示意图'
+            : 'Research archive print: monographs, color-tabbed index cards, magnifying loupe, and geometric schematic'
+        }
+        indexTag="PLATE 03"
+        caption={`PLATE 03 // RESEARCH ARCHIVE · ${researchRadarItems.length} CURATED ENTRIES`}
+        priority
+      />
 
       <section className="radar-tracks-overview" aria-label={zh ? '四条研究主线' : 'Four research tracks'}>
         {researchTracks.map((track) => {

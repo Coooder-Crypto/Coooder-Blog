@@ -1,6 +1,7 @@
 'use client';
 
 import { PixelArrowUpRight } from '@/components/ui/PixelIcons';
+import EditorialPlate from '@/components/ui/EditorialPlate';
 import Link from '@/components/ui/Link';
 import { nowMeta, nowRhythmGroups, nowThreads } from '@/data/nowData';
 import { useLanguage } from '@/lib/i18n';
@@ -18,6 +19,18 @@ export default function NowView() {
         <h1>{zh ? '现在' : 'Now'}</h1>
         <p>{nowMeta.lead[language]}</p>
       </header>
+
+      <EditorialPlate
+        src="/static/images/editorial/now-horizon.jpg"
+        alt={
+          zh
+            ? '当下聚焦星盘罗盘版画：校准主线方向与轨道节律'
+            : 'Swiss astrolabe and mechanical compass print representing present focus and active threads'
+        }
+        indexTag="PLATE 02"
+        caption={`PLATE 02 // PRESENT HORIZON · ${nowMeta.updatedAt}`}
+        priority
+      />
 
       <div className="pixel-divider" aria-hidden="true" />
 
