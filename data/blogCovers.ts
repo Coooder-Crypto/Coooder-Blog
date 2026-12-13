@@ -45,4 +45,40 @@ export const blogCovers: Record<string, BlogCoverPlate> = {
       en: 'Swiss architectural cutaway of a three-tiered pavilion with cobalt guide rails for a mechanical arm and a vermilion governance keystone at the apex',
     },
   },
+  'ai-coding-second-payment-and-knowledge-debt': {
+    src: '/static/images/blog/covers/ai-coding-second-payment-and-knowledge-debt.jpg',
+    plateCode: 'ESSAY 05',
+    caption: 'ESSAY 05 // THE SECOND PAYMENT & COMPOUNDING KNOWLEDGE DEBT',
+    alt: {
+      zh: '瑞士编辑部版画：地平面上轻盈的现代主义建筑与地平面下庞大的倒金字塔桁架配重及朱红承压支点，象征 AI 写码背后的理解成本与知识债',
+      en: 'Swiss architectural cutaway contrasting an airy modernist pavilion above ground with a massive subterranean inverted pyramid of beams resting on a vermilion stress fulcrum',
+    },
+  },
+  'how-hermes-agent-self-improves': {
+    src: '/static/images/blog/covers/how-hermes-agent-self-improves.jpg',
+    plateCode: 'ESSAY 06',
+    caption: 'ESSAY 06 // FOUR-LAYER MEMORY LOOP · FROZEN WEIGHTS CORE',
+    alt: {
+      zh: '瑞士编辑部版画：四层悬浮钟表刻度记忆环围绕不可变的炭黑晶核，由钴蓝螺旋反馈环贯通至顶部朱红提炼晶石',
+      en: 'Swiss technical cutaway of four concentric horological memory strata surrounding a frozen black crystal core encircled by a cobalt feedback helix',
+    },
+  },
+  'when-not-to-use-ai-agents': {
+    src: '/static/images/blog/covers/when-not-to-use-ai-agents.jpg',
+    plateCode: 'ESSAY 07',
+    caption: 'ESSAY 07 // DETERMINISTIC RAIL VS OVER-ENGINEERED CONTRAPTION',
+    alt: {
+      zh: '瑞士编辑部版画：左侧简洁直达的钴蓝精密滑轨对比右侧被朱红栏杆拦停的繁复齿轮管道机械，象征务实选择确定性工作流',
+      en: 'Swiss technical print contrasting a clean direct cobalt slide-rail on the left with an over-engineered Rube Goldberg machine halted by a vermilion stop-gate on the right',
+    },
+  },
+  'agent-framework-comparison-guide': {
+    src: '/static/images/blog/covers/agent-framework-comparison-guide.jpg',
+    plateCode: 'ESSAY 08',
+    caption: 'ESSAY 08 // AGENT FRAMEWORK SPECIMEN MATRIX & TRADEOFFS',
+    alt: {
+      zh: '瑞士编辑部版画：3×2 网格中陈列的六组模块化结构桁架底盘，配钴蓝丁字尺与两枚朱红卡尺标记，象征主流 Agent 框架的架构选型对照',
+      en: 'Swiss architectural specimen board displaying six modular structural trusses in a 3x2 grid measured by a cobalt T-square and highlighted with vermilion calipers',
+    },
+  },
 };
