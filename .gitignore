@@ -46,6 +46,9 @@ yarn-error.log*
 .env.test.local
 .env.production.local
 
+# Local review images
+/.draft-assets/
+
 # Contentlayer
 .contentlayer
 

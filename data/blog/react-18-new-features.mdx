@@ -19,7 +19,7 @@ React 18 在 2022 年正式发布，标志着 React 团队向「并发架构」�
 
 - **并发渲染进入默认能力**：虽然不会自动开启，但核心包已经具备调度多个渲染任务的能力，为后续特性（如 Server Components）打好基础。
 - **客户端入口 API 调整**：`ReactDOM.createRoot` 取代 `ReactDOM.render`，并与 `StrictMode` 配合帮助提前发现副作用问题。
-- **数据获取与 Suspense 协同增强**：Suspense 现已支持服务端流式传输，为「边加载边渲染」的现代体验提供基础设施。[[1]](1)
+- **数据获取与 Suspense 协同增强**：Suspense 现已支持服务端流式传输，为「边加载边渲染」的现代体验提供基础设施。[[1]](https://react.dev/blog/2022/03/29/react-v18)
 
 ---
 
@@ -27,7 +27,7 @@ React 18 在 2022 年正式发布，标志着 React 团队向「并发架构」�
 
 ### `startTransition` 与 `useTransition`
 
-React 18 引入 `startTransition` 与 `useTransition`，允许开发者将昂贵的更新标记为「非紧急」。这类更新在主线程忙时会被延后，从而保证输入、滚动等高优先级交互的快速响应。[[2]](2)
+React 18 引入 `startTransition` 与 `useTransition`，允许开发者将昂贵的更新标记为「非紧急」。这类更新在主线程忙时会被延后，从而保证输入、滚动等高优先级交互的快速响应。[[2]](https://react.dev/reference/react/useTransition)
 
 ```typescript
 const [isPending, startTransition] = useTransition();
@@ -64,7 +64,7 @@ React 18 将自动批处理（Automatic Batching）扩展到所有更新源：
 - `setTimeout`
 - 原生事件监听器
 
-这意味着多个 `setState` 将合并为一次渲染，显著减少重复 diff。[[3]](3)
+这意味着多个 `setState` 将合并为一次渲染，显著减少重复 diff。[[3]](https://react.dev/blog/2022/03/29/react-v18#new-feature-automatic-batching)
 
 ```typescript
 // React 18 之前：两个 setState 触发两次渲染
@@ -82,14 +82,14 @@ setFlag((f) => !f);
 
 - **`useId`**：生成稳定且对 SSR 友好的 ID，用于 ARIA 属性或列表 key，避免双端不一致。
 - **`useSyncExternalStore`**：标准化订阅外部状态库的方式，解决 Concurrent 模式下外部数据源不一致的问题。
-- **`useInsertionEffect`**：为样式插入库（如 styled-components、emotion）提供同步注入 CSS 的时机，防止样式闪烁。[[4]](4)
+- **`useInsertionEffect`**：为样式插入库（如 styled-components、emotion）提供同步注入 CSS 的时机，防止样式闪烁。[[4]](https://react.dev/reference/react/useInsertionEffect)
 - **StrictMode 行为调整**：开发环境中会二次调用组件副作用，帮助识别不纯或泄漏的逻辑，提前适配并发渲染。
 
 ---
 
 ## 服务端渲染（SSR）与数据流改进
 
-React 18 在服务端引入全新的 `renderToPipeableStream` 与 `renderToReadableStream` API，支持流式传输和选择性水合（Selective Hydration）。[[1]](1)
+React 18 在服务端引入全新的 `renderToPipeableStream` 与 `renderToReadableStream` API，支持流式传输和选择性水合（Selective Hydration）。[[1]](https://react.dev/blog/2022/03/29/react-v18)
 
 典型收益包括：
 

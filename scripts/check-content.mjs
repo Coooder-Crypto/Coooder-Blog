@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fromHtmlIsomorphic } from 'hast-util-from-html-isomorphic';
 import { transformSync } from 'esbuild';
@@ -46,9 +46,33 @@ assert.ok(
   'Draft regression fixture must be loaded'
 );
 for (const draft of drafts) {
+  assert.ok(!existsSync(path.join('out/static/images/blog', draft.slug)), 'Draft assets exported: ' + draft.slug);
   assert.ok(!existsSync(`out/blog/${draft.slug}.html`), `Draft page exported: ${draft.slug}`);
   assert.ok(!existsSync(`out/blog/${draft.slug}/index.html`), `Draft directory exported: ${draft.slug}`);
 }
+// Resolve relative links from the served route, just as a browser would.
+function checkLocalLinks(filename, html) {
+  const origin = 'https://coooder.space';
+  const relative = path.relative('out', filename).split(path.sep).join('/');
+  const route = ('/' + relative).replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+  const root = path.resolve('out');
+  const visit = (node) => {
+    for (const key of ['href', 'src']) {
+      const value = node.properties?.[key];
+      if (typeof value !== 'string' || !value || value.startsWith('#')) continue;
+      const url = new URL(value, origin + route);
+      if (url.origin !== origin) continue;
+      const base = path.resolve(root, '.' + decodeURIComponent(url.pathname));
+      const found = [base, base + '.html', path.join(base, 'index.html')].some(
+        (file) => file.startsWith(root + path.sep) && existsSync(file) && statSync(file).isFile()
+      );
+      assert.ok(found, filename + ': broken local link ' + value);
+    }
+    node.children?.forEach(visit);
+  };
+  visit(fromHtmlIsomorphic(html));
+}
+
 function checkExport(directory) {
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
     const filename = path.join(directory, entry.name);
@@ -58,6 +82,7 @@ function checkExport(directory) {
     }
     if (!/\.(html|txt|json|js|xml)$/.test(entry.name)) continue;
     const text = readFileSync(filename, 'utf8');
+    if (filename.endsWith('.html')) checkLocalLinks(filename, text);
     for (const draft of drafts) {
       assert.ok(!text.includes(`/blog/${draft.slug}`), `Draft URL leaked into ${filename}`);
     }
@@ -173,5 +198,5 @@ const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
 assert.ok(!pkg.scripts['sync:blog'] && !pkg.scripts['sync:social']);
 assert.ok(!pkg.dependencies['@notionhq/client'] && !pkg.dependencies['notion-to-md']);
 console.log(
-  `Content checks passed: 6 pages, ${posts.filter((post) => !post.draft).length} articles, ${drafts.length} excluded draft(s), ${projectEvidence.length} compact project cases, and retired sync tooling.`
+  `Content checks passed: 7 core pages, ${posts.filter((post) => !post.draft).length} articles, ${drafts.length} excluded draft(s), ${projectEvidence.length} compact project cases, and retired sync tooling.`
 );

@@ -3,7 +3,7 @@
  * Local, explicit one-way importer from jarvis-brain/output/writing into data/blog/.
  * - Never runs automatically or calls external APIs.
  * - Defaults to `draft: true` so every imported article requires explicit human review.
- * - Converts Obsidian image embeds (`![[...]]`) into optimized WebP files under public/static/images/blog/<slug>/.
+ * - Converts Obsidian image embeds (`![[...]]`) into optimized WebP files under .draft-assets/<slug>/ until explicitly published.
  * - Blocks common privacy leaks (private IPs, tokens, credentials) before writing.
  *
  * Usage:
@@ -56,7 +56,16 @@ async function importNote(notePath, slug, publish = false) {
 
   const raw = readFileSync(notePath, 'utf8');
   const parsed = matter(raw);
-  checkPrivacyRedlines(parsed.content, notePath);
+  if (parsed.data.visibility === 'private' || parsed.data.public_safe === false) {
+    throw new Error('This note is marked private or unsafe for publication.');
+  }
+  checkPrivacyRedlines(raw, notePath);
+  const publicDir = path.resolve('public', 'static', 'images', 'blog', slug);
+  const outPath = path.resolve('data', 'blog', slug + '.mdx');
+  const published = existsSync(outPath) && matter(readFileSync(outPath, 'utf8')).data.draft !== true;
+  if (!publish && (existsSync(publicDir) || published)) {
+    throw new Error('Refusing to replace a published article or reuse its public assets with a draft.');
+  }
 
   let body = parsed.content.trim();
   const titleMatch = body.match(/^#\s+(.+)\n+/);
@@ -68,7 +77,8 @@ async function importNote(notePath, slug, publish = false) {
   const imageMatches = [...body.matchAll(/!\[\[([^\]]+)\]\]/g)];
   const convertedImages = [];
   if (imageMatches.length > 0) {
-    const destDir = path.resolve('public', 'static', 'images', 'blog', slug);
+    const destDir = publish ? publicDir : path.resolve('.draft-assets', slug);
+    const seen = new Map();
     mkdirSync(destDir, { recursive: true });
     for (let i = 0; i < imageMatches.length; i += 1) {
       const [fullMatch, embedTarget] = imageMatches[i];
@@ -78,6 +88,10 @@ async function importNote(notePath, slug, publish = false) {
         throw new Error(`Referenced Obsidian asset missing: ${srcAsset}`);
       }
       const outName = slugifyAsset(assetName, i);
+      if (seen.has(outName) && seen.get(outName) !== srcAsset) {
+        throw new Error('Multiple images resolve to the same filename: ' + outName);
+      }
+      seen.set(outName, srcAsset);
       const outFile = path.join(destDir, outName);
       await sharp(srcAsset).resize({ width: 1400, withoutEnlargement: true }).webp({ quality: 84, effort: 5 }).toFile(outFile);
       const webPath = `/static/images/blog/${slug}/${outName}`;
@@ -110,7 +124,6 @@ async function importNote(notePath, slug, publish = false) {
     draft: !publish,
   };
 
-  const outPath = path.resolve('data', 'blog', `${slug}.mdx`);
   const mdx = matter.stringify(`${body}\n`, frontmatter);
   writeFileSync(outPath, mdx, 'utf8');
   console.log(`Imported ${path.basename(notePath)} -> data/blog/${slug}.mdx (draft: ${frontmatter.draft}, images: ${convertedImages.length})`);

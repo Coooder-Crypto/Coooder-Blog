@@ -28,6 +28,12 @@ yarn serve
 
 ESLint uses the native Next 16 flat configuration. Formatting is handled separately by Prettier, avoiding repository-wide format-only edits. Four existing browser-hydration state initializations have narrowly scoped, explained exceptions; the hooks rule remains enabled elsewhere.
 
+## 导入配图 / Imported images
+
+草稿图片暂存在 Git 忽略的 `.draft-assets/<slug>/`，仅供本地审核。确认原笔记和配图可公开后，用相同导入命令加 `--publish` 重新生成文章和公开配图。这会覆盖同名 MDX，请先把要保留的编辑同步回原笔记。若已直接编辑 MDX，也可以手动将审核过的配图复制到 `public/static/images/blog/<slug>/`，并将 `draft` 改为 `false`。构建会拒绝公开目录内的草稿图和缺失的已发布配图。
+
+Draft images stay in the ignored `.draft-assets/<slug>/` directory. Review the source before re-importing with `--publish`, which overwrites the MDX. To preserve local MDX edits, copy only approved assets to `public/static/images/blog/<slug>/` and clear the draft flag. Keep private material out of Git.
+
 ## 内容与语言 / Content and language
 
 - 直接编辑 `data/blog/*.mdx`，文章与图片随仓库版本管理。Contentlayer 生成类型数据，Next.js 输出到 `out/`。
