@@ -81,4 +81,13 @@ export const blogCovers: Record<string, BlogCoverPlate> = {
       en: 'Swiss architectural specimen board displaying six modular structural trusses in a 3x2 grid measured by a cobalt T-square and highlighted with vermilion calipers',
     },
   },
+  'building-jarvis-personal-os-in-production': {
+    src: '/static/images/blog/covers/building-jarvis-personal-os-in-production.jpg',
+    plateCode: 'ESSAY 09',
+    caption: 'ESSAY 09 // FIVE-LAYER PERSONAL OS · DUAL-TRACK SCHEDULING',
+    alt: {
+      zh: '瑞士编辑部版画：五层等轴测精密建筑剖面，顶部钴蓝信号管路与中央朱红治理棱镜贯通确定性与循环双轨，底座为炭黑账本基石，象征 Jarvis 个人 OS 的五层演进',
+      en: 'Swiss isometric architectural cutaway of a five-tiered modular tower with cobalt signal conduits, a vermilion governance prism bridging dual rail tracks, and a charcoal ledger foundation representing Jarvis Personal OS',
+    },
+  },
 };

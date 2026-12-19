@@ -51,7 +51,7 @@ export default function Projects() {
           {/* 4th Gallery Tile: Jarvis (div, preserving exact 3 <article> count for content checks) */}
           <div id="jarvis-system" className="art-gallery-tile">
             <Link
-              href="/blog/repo-may-no-longer-be-source-of-truth"
+              href="/blog/building-jarvis-personal-os-in-production"
               className="art-gallery-stage"
               aria-label="Jarvis"
             >
@@ -69,11 +69,11 @@ export default function Projects() {
             <div className="art-tile-body">
               <div className="art-tile-head">
                 <h3>
-                  <Link href="/blog/repo-may-no-longer-be-source-of-truth">Jarvis</Link>
+                  <Link href="/blog/building-jarvis-personal-os-in-production">Jarvis</Link>
                 </h3>
                 <div className="art-tile-links">
-                  <Link href="/blog/repo-may-no-longer-be-source-of-truth">
-                    {zh ? '架构文' : 'Essay'}
+                  <Link href="/blog/building-jarvis-personal-os-in-production">
+                    {zh ? '90天复盘' : 'Postmortem'}
                     <PixelArrowUpRight size={11} />
                   </Link>
                 </div>
@@ -81,20 +81,27 @@ export default function Projects() {
 
               <p className="art-tile-caption">
                 {zh
-                  ? '部署在自有节点的本地优先个人 Agent 与第二大脑。'
-                  : 'Private, local-first personal agent stack & Obsidian second brain.'}
+                  ? '连续运行 90+ 天的五层解耦个人 Agent OS：双轨调度、受控上下文、健康中枢与系统自监控。'
+                  : 'Five-layer personal Agent OS running 90+ days: dual-track scheduling, scoped context, Health Hub, and self-monitoring.'}
               </p>
 
               <details className="art-tile-drawer">
                 <summary>{zh ? '架构原则与文章' : 'Architecture & notes'}</summary>
                 <div className="art-drawer-content">
-                  <p className="art-drawer-status">{zh ? '私有个人系统 · 本地优先' : 'Private stack · Local-first'}</p>
+                  <p className="art-drawer-status">
+                    {zh ? '私有个人系统 · 五层架构 · 6 仓库 GitOps' : 'Private OS · 5-layer stack · 6-repo GitOps'}
+                  </p>
                   <p>
                     {zh
-                      ? '将上游 Hermes 运行时与配置、数据管道及 Obsidian 第二大脑完全解耦；敏感数据硬隔离，仅通过受控 CLI 与只读研究管道交互。'
-                      : 'Decouples upstream Hermes runtime from prompts, controlled Postgres summaries, and an Obsidian second brain with strict privacy boundaries.'}
+                      ? '将上游 Hermes 运行时与配置、110 表 PostgreSQL 账本、Markdown 第二大脑和私人看板完全解耦；静默采集走 Systemd Timers，消息触达走 Hermes，并通过受控 Personal Context 插件与只读系统快照保证可审计与低噪音。'
+                      : 'Decouples upstream Hermes runtime from prompts, a 110-table PostgreSQL ledger, Markdown second brain, and private dashboard; silent collection runs on Systemd timers while scoped context prefetch and read-only snapshots keep notifications quiet and auditable.'}
                   </p>
                   <ul className="evidence-sources">
+                    <li>
+                      <Link href="/blog/building-jarvis-personal-os-in-production" className="text-link">
+                        {zh ? '把个人 Agent 跑成 90 天线上系统' : 'Running Jarvis for 90 Days'} ↗
+                      </Link>
+                    </li>
                     <li>
                       <Link href="/blog/repo-may-no-longer-be-source-of-truth" className="text-link">
                         {zh ? '为什么 Repo 不再是唯一真相源' : 'Why Repo Is No Longer SSOT'} ↗

@@ -16,9 +16,9 @@ export interface NowSectionGroup {
 
 // Public snapshot curated from jarvis-brain/me/now.md (private items excluded).
 export const nowMeta = {
-  updatedAt: '2026-11-26',
+  updatedAt: '2026-12-19',
   location: { zh: '北京 · BUPT', en: 'Beijing · BUPT' },
-  edition: 'NOW · 2026.11',
+  edition: 'NOW · 2026.12',
   lead: {
     zh: '这一页记录我这个月真正在推进的事、保持的节奏，以及明确决定暂时不做的事。灵感来自 Derek Sivers 的 Now Page——公开内容源自本地 jarvis-brain/me/now.md 的对外视图。',
     en: 'A compact snapshot of what I am actively building, reading, and intentionally saying no to this month. Inspired by the /now page movement and curated from the public view of jarvis-brain/me/now.md.',
@@ -28,14 +28,17 @@ export const nowMeta = {
 export const nowThreads: NowThread[] = [
   {
     num: '01',
-    tag: 'SECOND BRAIN · SSOT',
-    title: { zh: '把 jarvis-brain 改造成真正的「个人定性大脑」', en: 'Turning jarvis-brain into a true personal SSOT' },
-    summary: {
-      zh: '新增 me/ 个人主干层、Agent 交互两步萃取（sources/agent-sessions/）与 visibility 隐私分层，让 AI 协作既懂上下文又守住边界。',
-      en: 'Added a me/ personal core, two-step agent-session provenance, and visibility privacy walls so agents stay grounded without crossing boundaries.',
+    tag: 'PERSONAL OS · JARVIS',
+    title: {
+      zh: '把 Jarvis 跑成五层解耦的 90 天线上系统',
+      en: 'Evolving Jarvis into a five-layer 90-day Personal OS',
     },
-    href: '/projects#jarvis-system',
-    linkLabel: { zh: '查看 Jarvis 架构', en: 'Inspect Jarvis stack' },
+    summary: {
+      zh: '完成双轨调度治理（静默采集迁入 Systemd Timers、Agent 仅负责触达推送）、上线受控个人上下文插件与系统自监控，并重构了低摩擦健康中枢与混合循证复盘。',
+      en: 'Split silent collection to Systemd timers while keeping Hermes for notifications, shipped scoped personal-context prefetch and self-monitoring, and rebuilt the Health Hub with hybrid evidence RAG.',
+    },
+    href: '/blog/building-jarvis-personal-os-in-production',
+    linkLabel: { zh: '阅读 90 天工程复盘', en: 'Read 90-day postmortem' },
   },
   {
     num: '02',
@@ -77,13 +80,13 @@ export const nowRhythmGroups: NowSectionGroup[] = [
     category: { zh: '身体与日常节奏', en: 'TRAINING & DAILY RHYTHM' },
     items: {
       zh: [
-        '每周 4 次力量训练（腿背 / 胸肩分化）+ 2 次有氧跑步 + 周日完全休息',
-        '规律作息与食堂轻食，用周均趋势而非单日波动做复盘',
+        '每周 5 天力量分化与轻有氧 + 周日完全休息，用 Apple Health 与 30 天生理基线做周度复盘',
+        '把作息前移与均衡蛋白/膳食纤维作为核心杠杆，用趋势而非单日波动做判断',
         '晚间保留固定放松时段，不让娱乐侵占白天主线',
       ],
       en: [
-        '4x weekly strength training (legs/back & chest/shoulders) + 2x running + Sunday rest',
-        'Consistent schedule and simple meals, tracking weekly trends instead of daily noise',
+        '5x weekly strength split & light cardio + Sunday rest, reviewed weekly against 30-day Apple Health baselines',
+        'Prioritizing earlier sleep timing, steady protein, and fiber — tracking trends instead of daily noise',
         'Dedicated evening downtime so daytime focus stays protected',
       ],
     },

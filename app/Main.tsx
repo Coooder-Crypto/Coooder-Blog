@@ -355,8 +355,8 @@ export default function Home({ posts }: { posts: CoreContent<Blog>[] }) {
                 </div>
                 <p className="accordion-subtitle">
                   {zh
-                    ? '部署在自有常驻节点上的本地优先个人 Agent 与 Obsidian 第二大脑。'
-                    : 'Private local-first personal agent stack & Git-backed Obsidian second brain.'}
+                    ? '连续运行 90+ 天的五层解耦个人 Agent OS：双轨调度、受控上下文、健康中枢与系统自监控。'
+                    : 'Five-layer personal Agent OS running 90+ days: dual-track scheduling, scoped context, Health Hub, and self-monitoring.'}
                 </p>
               </div>
               <span className="accordion-right">
@@ -381,24 +381,24 @@ export default function Home({ posts }: { posts: CoreContent<Blog>[] }) {
                 </Link>
                 <p className="accordion-desc">
                   {zh
-                    ? '将上游 Hermes 运行时与配置、数据管道及 Obsidian 第二大脑完全解耦；敏感数据硬隔离，仅通过受控 CLI 与只读双模型研究管道交互。'
-                    : 'Decouples upstream Hermes runtime from prompts, controlled Postgres summaries, and an Obsidian second brain with strict privacy boundaries.'}
+                    ? '将上游 Hermes 运行时与 6 仓库 GitOps、110 表 PostgreSQL 账本、受控 Personal Context 插件及第二大脑完全解耦；静默采集走 Systemd，消息触达走 Agent，配合只读快照实现系统自监控。'
+                    : 'Decouples upstream Hermes runtime from 6-repo GitOps, a 110-table PostgreSQL ledger, scoped Personal Context prefetch, and a Markdown second brain—splitting silent Systemd collection from agent notifications with self-monitoring.'}
                 </p>
                 <div className="pixel-tag-row">
-                  {['Local-First', 'Hermes', 'Obsidian', 'Private Host'].map((tag) => (
+                  {['Local-First', 'Hermes', 'Systemd + MCP', 'PostgreSQL'].map((tag) => (
                     <span key={tag} className="pixel-tag">
                       {tag}
                     </span>
                   ))}
                 </div>
                 <div className="accordion-links">
+                  <Link href="/blog/building-jarvis-personal-os-in-production" className="text-link">
+                    <span>{zh ? '90 天工程复盘' : '90-Day Postmortem'}</span>
+                    <PixelArrowUpRight size={12} />
+                  </Link>
                   <Link href="/projects#jarvis-system" className="text-link">
                     <span>{zh ? '架构原则' : 'Architecture'}</span>
                     <PixelArrowRight size={12} />
-                  </Link>
-                  <Link href="/blog/repo-may-no-longer-be-source-of-truth" className="text-link">
-                    <span>{zh ? '设计长文' : 'Essay'}</span>
-                    <PixelArrowUpRight size={12} />
                   </Link>
                 </div>
               </div>

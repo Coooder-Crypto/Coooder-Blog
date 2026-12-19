@@ -36,6 +36,10 @@ export const readingPaths = [
         slug: 'ai-coding-second-payment-and-knowledge-debt',
         title: { zh: 'AI Coding 的二次付费与知识债', en: 'The second payment and knowledge debt' },
       },
+      {
+        slug: 'building-jarvis-personal-os-in-production',
+        title: { zh: '把个人 Agent 跑成 90 天线上系统', en: 'Running a Personal Agent for 90 Days' },
+      },
     ],
   },
   {
