@@ -81,7 +81,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang={siteMetadata.language} className="scroll-smooth" suppressHydrationWarning>
       <head>
         <link rel="icon" type="image/png" sizes="32x32" href="/static/favicons/coooder-32.png" />
-        <link rel="icon" type="image/svg+xml" href="/static/favicons/coooder.svg" />
+        <link rel="icon" type="image/png" sizes="192x192" href="/static/favicons/coooder-192.png" />
         <link rel="apple-touch-icon" sizes="180x180" href="/static/favicons/coooder-180.png" />
         <link rel="manifest" href="/static/favicons/site.webmanifest" />
         <link rel="alternate" type="application/rss+xml" title={siteMetadata.title} href="/feed.xml" />

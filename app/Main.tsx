@@ -4,6 +4,7 @@ import { useState, type ReactNode } from 'react';
 import type { Blog } from 'contentlayer/generated';
 import type { CoreContent } from 'pliny/utils/contentlayer';
 import Link from '@/components/ui/Link';
+import LayeredAvatar from '@/components/ui/LayeredAvatar';
 import EditorialPlate from '@/components/ui/EditorialPlate';
 import PixelCoverMark from '@/components/ui/PixelCoverMark';
 import {
@@ -104,7 +105,7 @@ export default function Home({ posts }: { posts: CoreContent<Blog>[] }) {
             title={zh ? '点击切换 1-bit 像素风格' : 'Click to toggle 1-bit pixel filter'}
             aria-label={zh ? '切换头像像素效果' : 'Toggle avatar pixel filter'}
           >
-            <img src={siteMetadata.image} alt="Coooder" width={88} height={88} />
+            <LayeredAvatar alt="Coooder" size={88} />
             {pixelAvatar && (
               <span className="pixel-avatar-badge" aria-hidden="true">
                 1-BIT

@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { Image, Link } from '@/components/ui';
+import { Link } from '@/components/ui';
+import LayeredAvatar from '@/components/ui/LayeredAvatar';
 import { PixelCheck, PixelCopy, PixelGithub, PixelMail, PixelPin, PixelX } from '@/components/ui/PixelIcons';
 import { useLanguage } from '@/lib/i18n';
 
@@ -13,10 +14,11 @@ interface AboutSidebarProps {
   twitter?: string;
 }
 
-export default function AboutSidebar({ name, avatar, email, github, twitter }: AboutSidebarProps) {
+export default function AboutSidebar({ name, email, github, twitter }: AboutSidebarProps) {
   const { language } = useLanguage();
   const zh = language === 'zh';
   const [copied, setCopied] = useState(false);
+  const [pixelAvatar, setPixelAvatar] = useState(false);
 
   const copyEmail = () => {
     if (!email) return;
@@ -27,7 +29,15 @@ export default function AboutSidebar({ name, avatar, email, github, twitter }: A
 
   return (
     <aside className="about-profile">
-      <Image src={avatar || '/static/images/avatar.png'} alt="Coooder" width={430} height={430} />
+      <button
+        type="button"
+        className={`about-avatar-frame ${pixelAvatar ? 'is-pixelated' : ''}`}
+        onClick={() => setPixelAvatar((prev) => !prev)}
+        title={zh ? '点击切换 1-bit 像素风格' : 'Click to toggle 1-bit pixel filter'}
+        aria-label={zh ? '切换头像像素效果' : 'Toggle avatar pixel filter'}
+      >
+        <LayeredAvatar alt="Coooder" size={64} />
+      </button>
       <div className="about-profile-head">
         <h3>{name}</h3>
         <span className="about-location">

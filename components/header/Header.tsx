@@ -6,7 +6,7 @@ import LanguageSwitch from '@/components/ui/LanguageSwitch';
 import ThemeToggle from '@/components/ui/ThemeToggle';
 import { OPEN_PALETTE_EVENT } from '@/components/ui/CommandPalette';
 import MobileNav from '@/components/header/MobileNav';
-import { PixelSearch, PixelSpark } from '@/components/ui/PixelIcons';
+import { PixelSearch } from '@/components/ui/PixelIcons';
 import headerNavLinks from '@/data/headerNavLinks';
 import { useLanguage } from '@/lib/i18n';
 
@@ -17,7 +17,14 @@ export default function Header() {
     <div className="studio-header-bar">
       <header className="studio-header">
         <Link href="/" className="studio-wordmark" aria-label={language === 'zh' ? 'Coooder 首页' : 'Coooder home'}>
-          <PixelSpark size={12} />
+          <img
+            src="/static/images/avatar/head.png"
+            alt=""
+            aria-hidden="true"
+            width={20}
+            height={20}
+            className="wordmark-fox"
+          />
           <span>Coooder</span>
         </Link>
         <div className="header-controls">
